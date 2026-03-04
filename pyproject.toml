@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mlboard"
+version = "0.2.0"
+description = "Unified dashboard helpers for ML training and physics simulation"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+dependencies = [
+    "wandb",
+    "numpy",
+    "Pillow",
+]
+
+[project.optional-dependencies]
+viz = ["matplotlib"]
+sim = ["trimesh"]
+config = ["pyyaml"]
+tb = ["tensorboard"]
+all = ["matplotlib", "trimesh", "pyyaml", "tensorboard"]
+
+[project.urls]
+Homepage = "https://github.com/qig/mlboard"
+
+[tool.setuptools.packages.find]
+include = ["mlboard*"]
